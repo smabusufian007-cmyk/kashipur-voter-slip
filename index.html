@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>কাশীপুর ইউনিয়ন ভোটার স্লিপ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== স্ক্রিন ১: স্প্ল্যাশ ========== -->
+<section id="screen-splash" class="screen active">
+  <div class="splash-wrap">
+    <img id="splashPhoto" class="splash-photo" src="assets/candidate.jpg" alt="প্রার্থী">
+    <h1 id="splashArea" class="splash-area">কাশীপুর ইউনিয়ন</h1>
+    <div class="splash-divider"></div>
+    <h2 id="splashName" class="splash-name">অ্যাডভোকেট আক্তার হোসেন</h2>
+    <p id="splashTag" class="splash-tag">১১ দলীয় জোট মনোনীত পদপ্রার্থী</p>
+    <button class="btn btn-primary btn-wide" id="goSearchBtn">ভোটার খুঁজুন</button>
+  </div>
+  <div class="splash-footer">
+    <span>Powered by</span>
+    <strong id="poweredBy">INNOVA IT</strong>
+  </div>
+</section>
+
+<!-- ========== স্ক্রিন ২: সার্চ ফর্ম ========== -->
+<section id="screen-search" class="screen">
+  <header class="topbar">
+    <button class="icon-btn back-btn" data-back="screen-splash">←</button>
+    <h2 id="searchTitle">কাশীপুর ইউনিয়নের ভোটার খুঁজুন</h2>
+  </header>
+
+  <div class="form-wrap">
+    <label class="field-label">ওয়ার্ড নির্বাচন করুন *</label>
+    <select id="wardSelect" class="field">
+      <option value="">— ওয়ার্ড বেছে নিন —</option>
+      <option value="1">১ নং ওয়ার্ড</option>
+      <option value="2">২ নং ওয়ার্ড</option>
+      <option value="3">৩ নং ওয়ার্ড</option>
+      <option value="4">৪ নং ওয়ার্ড</option>
+      <option value="5">৫ নং ওয়ার্ড</option>
+      <option value="6">৬ নং ওয়ার্ড</option>
+      <option value="7">৭ নং ওয়ার্ড</option>
+      <option value="8">৮ নং ওয়ার্ড</option>
+      <option value="9">৯ নং ওয়ার্ড</option>
+    </select>
+
+    <label class="field-label">নাম (বাংলায়)</label>
+    <input id="qName" class="field" type="text" placeholder="যেমন: মোঃ আব্দুল করিম">
+
+    <label class="field-label">পিতার নাম</label>
+    <input id="qFather" class="field" type="text" placeholder="পিতার নাম">
+
+    <label class="field-label">মাতার নাম</label>
+    <input id="qMother" class="field" type="text" placeholder="মাতার নাম">
+
+    <label class="field-label">জন্ম তারিখ (dd-mm-yyyy)</label>
+    <input id="qDob" class="field" type="text" placeholder="জন্ম তারিখ (dd-mm-yyyy)">
+
+    <button class="btn btn-primary btn-wide" id="doSearchBtn">সার্চ করুন</button>
+    <p id="searchMsg" class="hint-msg"></p>
+  </div>
+  <div class="splash-footer">
+    <span id="searchFooterNote">নাম বা জন্মতারিখের যেকোনো একটা দিলেই হবে</span>
+  </div>
+</section>
+
+<!-- ========== স্ক্রিন ৩: সার্চ রেজাল্ট ========== -->
+<section id="screen-results" class="screen">
+  <header class="topbar">
+    <button class="icon-btn back-btn" data-back="screen-search">←</button>
+    <h2>সার্চ রেজাল্ট</h2>
+  </header>
+  <div id="resultsList" class="results-list"></div>
+</section>
+
+<!-- ========== স্ক্রিন ৪: ভোটার স্লিপ ========== -->
+<section id="screen-slip" class="screen">
+  <header class="topbar">
+    <button class="icon-btn back-btn" data-back="screen-results">←</button>
+    <h2>ভোটার স্লিপ</h2>
+  </header>
+
+  <div id="slipCard" class="slip-card">
+    <div class="slip-candidate-row" id="slipCandidateRow">
+      <img id="slipPhoto" class="slip-photo" src="assets/candidate.jpg" alt="">
+      <div>
+        <div class="slip-cand-name" id="slipCandName">অ্যাডভোকেট আক্তার হোসেন</div>
+        <div class="slip-cand-tag" id="slipCandTag">১১ দলীয় জোট মনোনীত পদপ্রার্থী</div>
+      </div>
+    </div>
+    <h3 class="slip-title">ভোটার তথ্য স্লিপ</h3>
+    <hr>
+    <div class="slip-name" id="slipName">—</div>
+    <div class="slip-voterno">ভোটার নং: <span id="slipVoterNo">—</span></div>
+    <div class="slip-row"><b>পিতা:</b> <span id="slipFather">—</span></div>
+    <div class="slip-row"><b>মাতা:</b> <span id="slipMother">—</span></div>
+    <div class="slip-row"><b>জন্ম তারিখ:</b> <span id="slipDob">—</span></div>
+    <div class="slip-row"><b>ওয়ার্ড:</b> <span id="slipWard">—</span> নং ওয়ার্ড</div>
+    <div class="slip-row"><b>এরিয়া:</b> <span id="slipArea">—</span></div>
+    <div class="slip-row"><b>ঠিকানা:</b> <span id="slipAddr">—</span></div>
+    <div id="slipQaWarning" class="qa-warning" style="display:none;">⚠️ এই এন্ট্রির তথ্য OCR (স্বয়ংক্রিয়) দিয়ে বের করা হয়েছে — প্রিন্ট করার আগে মূল ভোটার তালিকায় একবার মিলিয়ে দেখুন।</div>
+    <hr>
+    <div class="slip-slogan" id="slipSlogan">নির্বাচনের দিন অবশ্যই ভোট কেন্দ্রে গিয়ে ভোট দিন।</div>
+  </div>
+
+  <div class="slip-actions">
+    <button class="btn btn-blue" id="shareImgBtn">শেয়ার (ছবি)</button>
+    <button class="btn btn-green" id="printWithBtn">প্রিন্ট (প্রার্থী সহ)</button>
+    <button class="btn btn-brown" id="printOnlyBtn">প্রিন্ট (প্রার্থী ছাড়া শুধু স্লিপ)</button>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

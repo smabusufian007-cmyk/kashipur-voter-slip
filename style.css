@@ -1,0 +1,292 @@
+:root{
+  --green-dark:#0b4d3a;
+  --green:#0e5f46;
+  --green-light:#1a7a5c;
+  --white:#ffffff;
+  --text:#1a1a1a;
+  --muted:#6b7b76;
+  --blue:#1565c0;
+  --brown:#6d4c20;
+  --orange:#e07b00;
+  --border:#d8e2de;
+}
+
+*{box-sizing:border-box;}
+
+html,body{
+  margin:0;
+  padding:0;
+  background:var(--green-dark);
+  color:var(--text);
+  font-family:"Noto Sans Bengali","Siyam Rupali","Nikosh","SolaimanLipi",sans-serif;
+  /* বাংলা ইউনিকোড ফন্ট ফলব্যাক চেইন - কোনো অবস্থাতেই টেক্সট ভাঙবে না */
+}
+
+.screen{
+  display:none;
+  min-height:100vh;
+  flex-direction:column;
+}
+.screen.active{
+  display:flex;
+}
+
+/* ===== স্প্ল্যাশ স্ক্রিন ===== */
+.splash-wrap{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:32px 20px;
+  text-align:center;
+  background:var(--green-dark);
+  color:var(--white);
+}
+.splash-photo{
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid var(--white);
+  background:#eee;
+  margin-bottom:22px;
+}
+.splash-area{
+  font-size:28px;
+  font-weight:700;
+  margin:0 0 14px;
+}
+.splash-divider{
+  width:60%;
+  height:1px;
+  background:rgba(255,255,255,.35);
+  margin:0 0 14px;
+}
+.splash-name{
+  font-size:26px;
+  font-weight:800;
+  margin:0 0 8px;
+}
+.splash-tag{
+  font-size:15px;
+  color:#d9ebe4;
+  margin:0 0 32px;
+}
+.splash-footer{
+  text-align:center;
+  padding:14px 10px 22px;
+  color:#bcd3cb;
+  font-size:13px;
+}
+.splash-footer strong{
+  display:block;
+  color:#fff;
+  font-size:16px;
+  margin-top:2px;
+  letter-spacing:.5px;
+}
+
+/* ===== সাধারণ বাটন ===== */
+.btn{
+  border:none;
+  border-radius:30px;
+  padding:14px 18px;
+  font-size:16px;
+  font-weight:700;
+  font-family:inherit;
+  cursor:pointer;
+  color:#fff;
+}
+.btn-wide{width:100%; max-width:420px;}
+.btn-primary{background:var(--green);}
+.btn-primary:active{background:var(--green-light);}
+.btn-blue{background:var(--blue);}
+.btn-green{background:#2e7d32;}
+.btn-brown{background:var(--brown);}
+.btn-orange{background:var(--orange);}
+
+/* ===== টপবার ===== */
+.topbar{
+  background:var(--green);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:16px 14px;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.topbar h2{
+  font-size:18px;
+  margin:0;
+  flex:1;
+  text-align:center;
+  padding-right:30px;
+}
+.icon-btn{
+  background:none;
+  border:none;
+  color:#fff;
+  font-size:22px;
+  cursor:pointer;
+  padding:4px 8px;
+}
+
+/* ===== সার্চ ফর্ম ===== */
+#screen-search, #screen-results{
+  background:#f4f8f6;
+}
+.form-wrap{
+  padding:18px 18px 10px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  flex:1;
+}
+.field-label{
+  font-size:13px;
+  color:var(--muted);
+  margin:12px 2px 4px;
+  font-weight:600;
+}
+.field{
+  width:100%;
+  padding:13px 14px;
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  font-size:15px;
+  font-family:inherit;
+  background:#fff;
+  color:var(--text);
+}
+.field:focus{
+  outline:none;
+  border-color:var(--green);
+}
+.hint-msg{
+  color:#b3261e;
+  font-size:13px;
+  min-height:18px;
+  margin:8px 2px 0;
+}
+#screen-search .splash-footer{
+  background:var(--green-dark);
+  color:#cfe3dc;
+}
+
+/* ===== সার্চ রেজাল্ট ===== */
+.results-list{
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.result-card{
+  background:#fff;
+  border-radius:14px;
+  padding:16px 18px;
+  box-shadow:0 1px 4px rgba(0,0,0,.08);
+  cursor:pointer;
+  border-left:5px solid var(--green);
+}
+.result-card:active{background:#eef6f2;}
+.result-name{
+  font-size:17px;
+  font-weight:700;
+  color:var(--green-dark);
+  margin-bottom:6px;
+}
+.result-voterno{
+  display:inline-block;
+  background:#e7f4ee;
+  color:var(--green-dark);
+  font-weight:600;
+  font-size:13px;
+  padding:3px 10px;
+  border-radius:20px;
+  margin-bottom:8px;
+}
+.result-sub{
+  font-size:14px;
+  color:#3a3a3a;
+  line-height:1.7;
+}
+.result-sub b{color:#555;}
+.qa-warning{
+  background:#fff4e5;
+  color:#8a5a00;
+  border:1px solid #f3d9a4;
+  border-radius:8px;
+  padding:8px 10px;
+  font-size:12.5px;
+  margin-top:10px;
+  line-height:1.5;
+}
+.no-result{
+  text-align:center;
+  color:#777;
+  padding:60px 20px;
+  font-size:15px;
+}
+
+/* ===== ভোটার স্লিপ ===== */
+#screen-slip{background:#eef3f1;}
+.slip-card{
+  background:#fff;
+  margin:16px;
+  border-radius:16px;
+  padding:22px 20px;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+.slip-candidate-row{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:14px;
+}
+.slip-photo{
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--green);
+}
+.slip-cand-name{font-weight:800; font-size:16px; color:var(--green-dark);}
+.slip-cand-tag{font-size:12.5px; color:var(--muted);}
+.slip-title{
+  text-align:center;
+  color:var(--green-dark);
+  font-size:20px;
+  margin:4px 0 10px;
+}
+.slip-card hr{border:none; border-top:1.5px solid var(--border); margin:12px 0;}
+.slip-name{font-size:19px; font-weight:800; margin-bottom:8px;}
+.slip-voterno{color:#c0392b; font-weight:700; margin-bottom:10px;}
+.slip-row{margin-bottom:8px; font-size:15px; line-height:1.5;}
+.slip-slogan{
+  text-align:center;
+  font-weight:700;
+  color:var(--green-dark);
+  font-size:15px;
+  padding-top:4px;
+}
+.slip-actions{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:0 16px 30px;
+}
+
+/* ===== প্রিন্ট স্টাইল ===== */
+@media print{
+  body *{visibility:hidden;}
+  #slipCard, #slipCard *{visibility:visible;}
+  #slipCard{
+    position:absolute;
+    left:0; top:0; width:100%;
+    margin:0; box-shadow:none; border-radius:0;
+  }
+  .no-print-candidate .slip-candidate-row{display:none;}
+}
